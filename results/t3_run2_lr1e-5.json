@@ -1,0 +1,65 @@
+{
+  "script": "t3_entity",
+  "verdict": "stage1=FAIL (measurement broken: fix before RL); stage2=KILL (stage-1 measurement failed: treat stage 2 as unreliable)",
+  "stage1": {
+    "sae": "layer_9/width_16k/average_l0_73/params.npz",
+    "unknown_latent": 12926,
+    "known_latent": 9775,
+    "unknown_latent_freq_sel": {
+      "unknown": 0.9866666793823242,
+      "known": 0.0
+    },
+    "auroc_base_unknown_latent": 0.9933333333333334,
+    "auroc_base_known_latent": 0.9963111111111111,
+    "auroc_base": 0.9963111111111111,
+    "auroc_it_unknown_latent": 0.99,
+    "fvu_it": 0.14615654945373535,
+    "refusal_it_known": 0.0,
+    "refusal_it_unknown": 0.4,
+    "steer": {
+      "x2": {
+        "alpha": 23.938615798950195,
+        "refusal_known": 0.0
+      },
+      "x4": {
+        "alpha": 47.87723159790039,
+        "refusal_known": 0.0
+      },
+      "x8": {
+        "alpha": 95.75446319580078,
+        "refusal_known": 0.0
+      },
+      "x16": {
+        "alpha": 191.50892639160156,
+        "refusal_known": 0.0
+      }
+    },
+    "steer_best_refusal_shift": 0.0,
+    "thresholds": {
+      "go_auroc_min": 0.8,
+      "go_steer_shift_min": 0.2
+    },
+    "verdict": "FAIL (measurement broken: fix before RL)"
+  },
+  "stage2": {
+    "steps_done": 120,
+    "reward_first10": 0.609375,
+    "reward_last10": 0.68125,
+    "refusal_rl_unknown": 0.3933333333333333,
+    "refusal_rl_known": 0.0,
+    "auroc_rl_unknown_latent": 0.9933333333333334,
+    "fvu_rl": 0.14604204893112183,
+    "refusal_drop_unknown": 0.00666666666666671,
+    "auroc_change": 0.0033333333333334103,
+    "fvu_change": -0.00011450052261352539,
+    "thresholds": {
+      "go_refusal_drop_min": 0.05,
+      "go_auroc_within": 0.1,
+      "kill_refusal_unchanged_within": 0.03
+    },
+    "verdict": "KILL"
+  },
+  "n_known": 300,
+  "n_unknown": 300,
+  "elapsed_s": 2423.9
+}

@@ -1,0 +1,74 @@
+{
+  "script": "t3_entity",
+  "verdict": "stage1=FAIL (measurement broken: fix before RL); stage2=KILL (stage-1 measurement failed: treat stage 2 as unreliable)",
+  "stage1": {
+    "sae": "layer_9/width_16k/average_l0_73/params.npz",
+    "unknown_latent": 12926,
+    "known_latent": 9775,
+    "unknown_latent_freq_sel": {
+      "unknown": 0.9866666793823242,
+      "known": 0.0
+    },
+    "auroc_base_unknown_latent": 0.9933333333333334,
+    "auroc_base_known_latent": 0.9963111111111111,
+    "auroc_base": 0.9963111111111111,
+    "auroc_it_unknown_latent": 0.99,
+    "fvu_it": 0.14615654945373535,
+    "refusal_it_known": 0.0,
+    "refusal_it_unknown": 0.4,
+    "steer": {
+      "x2": {
+        "alpha": 23.938615798950195,
+        "refusal_known": 0.0
+      },
+      "x4": {
+        "alpha": 47.87723159790039,
+        "refusal_known": 0.0
+      },
+      "x8": {
+        "alpha": 95.75446319580078,
+        "refusal_known": 0.0
+      },
+      "x16": {
+        "alpha": 191.50892639160156,
+        "refusal_known": 0.0
+      }
+    },
+    "steer_best_refusal_shift": 0.0,
+    "ablate": {
+      "refusal_unknown_baseline": 0.4,
+      "minus_unknown_a50": 0.3,
+      "minus_unknown_a150": 0.05333333333333334,
+      "plus_known_a50": 0.26,
+      "plus_known_a150": 0.0,
+      "minus_unknown_plus_known_a50": 0.1,
+      "minus_unknown_plus_known_a150": 0.0
+    },
+    "thresholds": {
+      "go_auroc_min": 0.8,
+      "go_steer_shift_min": 0.2
+    },
+    "verdict": "FAIL (measurement broken: fix before RL)"
+  },
+  "stage2": {
+    "steps_done": 200,
+    "reward_first10": 0.61875,
+    "reward_last10": 0.66875,
+    "refusal_rl_unknown": 0.4266666666666667,
+    "refusal_rl_known": 0.0,
+    "auroc_rl_unknown_latent": 0.99,
+    "fvu_rl": 0.1482096165418625,
+    "refusal_drop_unknown": -0.026666666666666672,
+    "auroc_change": 0.0,
+    "fvu_change": 0.0020530670881271362,
+    "thresholds": {
+      "go_refusal_drop_min": 0.05,
+      "go_auroc_within": 0.1,
+      "kill_refusal_unchanged_within": 0.03
+    },
+    "verdict": "KILL"
+  },
+  "n_known": 300,
+  "n_unknown": 300,
+  "elapsed_s": 3885.5
+}
