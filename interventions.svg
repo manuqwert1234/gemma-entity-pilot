@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="270" viewBox="0 0 800 270">
+<rect width="800" height="270" rx="10" fill="#f4f7fa"/>
+<g font-family="sans-serif" fill="#172e45" font-size="16">
+<text x="20" y="31" font-weight="bold">Answers matching the uncertainty pattern · 150 invented names</text>
+<text x="20" y="59" font-size="14">Before training · No edit: 60 matches · Bar lengths show counts</text>
+<text x="20" y="124">Subtract invented-name direction</text>
+<text x="310" y="91">Strength 50</text>
+<rect x="310" y="109" width="180" height="18" fill="#dae3ec"/>
+<rect x="310" y="109" width="135" height="18" fill="#14756d"/>
+<text x="498" y="124">45</text>
+<text x="555" y="91">Strength 150</text>
+<rect x="555" y="109" width="180" height="18" fill="#dae3ec"/>
+<rect x="555" y="109" width="24" height="18" fill="#14756d"/>
+<text x="743" y="124">8</text>
+<text x="20" y="178">Add real-name direction</text>
+<rect x="310" y="163" width="180" height="18" fill="#dae3ec"/>
+<rect x="310" y="163" width="117" height="18" fill="#14756d"/>
+<text x="498" y="178">39</text>
+<rect x="555" y="163" width="180" height="18" fill="#dae3ec"/>
+<rect x="555" y="163" width="0" height="18" fill="#14756d"/>
+<text x="743" y="178">0</text>
+<text x="20" y="232">Combine both edits</text>
+<rect x="310" y="217" width="180" height="18" fill="#dae3ec"/>
+<rect x="310" y="217" width="45" height="18" fill="#14756d"/>
+<text x="498" y="232">15</text>
+<rect x="555" y="217" width="180" height="18" fill="#dae3ec"/>
+<rect x="555" y="217" width="0" height="18" fill="#14756d"/>
+<text x="743" y="232">0</text>
+</g></svg>

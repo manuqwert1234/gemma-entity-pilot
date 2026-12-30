@@ -14,7 +14,15 @@ I started with 300 real names and 300 generated ones. I used half of each group 
 
 I then added the decoder direction associated with invented names at the name tokens while the instruction-tuned model read each question. Across four strengths, the match rate on real names stayed at zero. I expected an increase of at least 20 percentage points. That check failed, so the training results above tell me little about the mechanism.
 
-In a separate check during the 200-step run, before training, I subtracted the same direction on invented names. The count fell to 45 at strength 50 and 8 at strength 150. I didn't check whether unrelated abilities survived such a large edit. Calling this a clean ablation would go too far.
+### What if I push the other way?
+
+Before the 200-step run I tried three edits on the same 150 invented names. I subtracted the decoder direction for feature 12926, added the direction for feature 9775, then tried both at once.
+
+![At strengths 50 and 150, subtracting the invented-name direction gave 45 and 8 matches, adding the real-name direction gave 39 and 0, and combining both gave 15 and 0. The baseline was 60.](interventions.svg)
+
+At strength 50, combining the edits left just 15 matches, compared with 45 and 39 for the individual edits. At 150, adding the real-name direction alone took the count to zero. That raised a question I couldn't answer from the counts alone. Did the model start inventing facts, or did it just stop using the phrases I counted?
+
+I'd check the actual answers for coherence and factuality and compare against random directions of the same norm. The two-direction edit may simply be larger. The earlier test also used a different set of names, so these comparisons don't establish a one-way effect.
 
 ## What counts as a match?
 
@@ -22,7 +30,7 @@ See `REFUSAL` in [t3_entity.py](t3_entity.py). It catches expressions such as â€
 
 ## Inspect the results
 
-Run `python check_results.py` with Python 3. No GPU or model access needed. [Results](results/) contain the original aggregate fields. I left out generated examples and per-step training logs. The first completed run predates the extra direction checks. An earlier attempt stopped on a trainer configuration error before training.
+Run `python check_results.py` with Python 3. Use `python check_results.py --render` to rebuild the chart. Neither command needs a GPU or model access. [Results](results/) contain the original aggregate fields. I left out generated examples and per-step training logs. The first completed run predates the extra direction checks. An earlier attempt stopped on a trainer configuration error before training.
 
 ## Run the experiment
 
